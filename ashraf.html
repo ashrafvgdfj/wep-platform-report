@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بحث تطبيقات الإنترنت - لغة JavaScript | أشرف محمد كمال</title>
+    <!-- خط عربي واضح ومريح للقراءة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #f4f7fb;
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+            --muted-text: #475569;
+            --primary-color: #1d4ed8;
+            --primary-dark: #1e3a8a;
+            --accent-color: #f59e0b;
+            --border-color: #e2e8f0;
+            --example-bg: #eff6ff;
+            --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+        }
+
+        body.dark-theme {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-color: #f1f5f9;
+            --muted-text: #cbd5e1;
+            --primary-color: #3b82f6;
+            --primary-dark: #1d4ed8;
+            --accent-color: #fbbf24;
+            --border-color: #334155;
+            --example-bg: #0f172a;
+            --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.85;
+            font-size: 16.5px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .main-header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            color: #ffffff;
+            padding: 40px 0 35px;
+            text-align: center;
+            border-bottom: 5px solid var(--accent-color);
+            box-shadow: 0 4px 15px rgba(30, 58, 138, 0.2);
+        }
+
+        .course-badge {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.16);
+            padding: 4px 16px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .main-header h1 {
+            font-size: 2.1rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .main-header .subtitle {
+            font-size: 1.05rem;
+            opacity: 0.92;
+            margin-bottom: 24px;
+        }
+
+        .student-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            background-color: rgba(255, 255, 255, 0.12);
+            padding: 16px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            text-align: right;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            font-size: 0.95rem;
+        }
+
+        .info-item strong {
+            color: #fde68a;
+            font-size: 0.85rem;
+        }
+
+        .interactive-bar {
+            margin-top: 24px;
+            margin-bottom: 10px;
+        }
+
+        .buttons-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .btn {
+            font-family: inherit;
+            font-size: 0.98rem;
+            font-weight: 700;
+            padding: 11px 22px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background-color: #0f172a;
+            color: #ffffff;
+        }
+
+        body.dark-theme .btn-secondary {
+            background-color: var(--accent-color);
+            color: #0f172a;
+        }
+
+        .btn-outline {
+            background-color: var(--card-bg);
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .welcome-box {
+            display: none;
+            margin-top: 18px;
+            padding: 18px 22px;
+            background-color: var(--card-bg);
+            border-right: 6px solid var(--accent-color);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            font-size: 1.05rem;
+        }
+
+        .welcome-box span {
+            display: inline-block;
+            margin-top: 6px;
+            font-size: 0.92rem;
+            color: var(--muted-text);
+        }
+
+        main {
+            padding: 20px 0 40px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 28px 30px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow);
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .card h2 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin: 20px 0 10px;
+            color: var(--text-color);
+        }
+
+        .card p {
+            margin-bottom: 14px;
+            text-align: justify;
+        }
+
+        .analogy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+            margin: 20px 0;
+        }
+
+        .analogy-card {
+            background-color: var(--bg-color);
+            padding: 18px;
+            border-radius: 12px;
+            border-top: 4px solid var(--primary-color);
+        }
+
+        .analogy-card.html-card { border-top-color: #e34f26; }
+        .analogy-card.css-card { border-top-color: #264de4; }
+        .analogy-card.js-card { border-top-color: #f59e0b; }
+
+        .analogy-card h3 {
+            margin-top: 0;
+            font-size: 1.12rem;
+        }
+
+        .analogy-card p {
+            margin-bottom: 0;
+            text-align: right;
+            font-size: 0.96rem;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        thead {
+            background-color: var(--primary-color);
+            color: #ffffff;
+        }
+
+        th, td {
+            padding: 13px 16px;
+            text-align: right;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: var(--bg-color);
+        }
+
+        .styled-list, .references-list {
+            padding-right: 22px;
+        }
+
+        .styled-list li, .references-list li {
+            margin-bottom: 12px;
+        }
+
+        .feature-item {
+            margin-bottom: 22px;
+        }
+
+        .example-box {
+            background-color: var(--example-bg);
+            border-right: 4px solid var(--primary-color);
+            padding: 14px 18px;
+            border-radius: 8px;
+            font-size: 0.97rem;
+        }
+
+        .evolution-box {
+            margin-top: 24px;
+            padding: 18px 20px;
+            background-color: var(--bg-color);
+            border-right: 4px solid var(--accent-color);
+            border-radius: 10px;
+        }
+
+        .evolution-box h3 { margin-top: 0; }
+        .evolution-box p { margin-bottom: 0; }
+
+        code {
+            background-color: rgba(37, 99, 235, 0.12);
+            color: var(--primary-color);
+            padding: 2px 6px;
+            border-radius: 5px;
+            font-family: Consolas, monospace;
+            font-size: 0.92rem;
+        }
+
+        .references-list a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            word-break: break-all;
+        }
+
+        .references-list a:hover {
+            text-decoration: underline;
+        }
+
+        .main-footer {
+            background-color: #1e293b;
+            color: #e2e8f0;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 600px) {
+            .main-header h1 { font-size: 1.6rem; }
+            .card { padding: 20px 18px; }
+            .btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <span class="course-badge">مقرر: تطبيقات الإنترنت</span>
+            <h1>لغة البرمجة التفاعلية: JavaScript</h1>
+            <p class="subtitle">بحث علمي حول دور جافا سكريبت في تطوير صفحات الويب الحديثة</p>
+
+            <div class="student-info-grid">
+                <div class="info-item">
+                    <strong>إعداد الطالب:</strong>
+                    <span>أشرف محمد كمال شرف الدين</span>
+                </div>
+                <div class="info-item">
+                    <strong>الرقم الجامعي:</strong>
+                    <span>2500770</span>
+                </div>
+                <div class="info-item">
+                    <strong>تحت إشراف:</strong>
+                    <span>د/ مها زغلول</span>
+                </div>
+                <div class="info-item">
+                    <strong>التاريخ:</strong>
+                    <span>2026/10/19</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="interactive-bar container" aria-label="أدوات التفاعل">
+        <div class="buttons-group">
+            <button type="button" id="welcomeBtn" class="btn btn-primary">
+                اضغط لعرض رسالة الترحيب 👋
+            </button>
+            <button type="button" id="themeBtn" class="btn btn-secondary">
+                تغيير لون الخلفية (الوضع الليلي) 🌙
+            </button>
+            <button type="button" id="toggleRefsBtn" class="btn btn-outline">
+                إخفاء قسم المراجع 👁️
+            </button>
+        </div>
+
+        <div id="welcomeMessage" class="welcome-box" role="status" aria-live="polite"></div>
+    </section>
+
+    <main class="container">
+
+        <section class="card" id="intro">
+            <h2>أولاً: المقدمة</h2>
+            <p>
+                تعتبر شبكة الإنترنت الحديثة بيئة تفاعلية ديناميكية متكاملة، وليست مجرد صفحات ثابتة للنصوص والقراءة كما كانت في بدايات ظهور شبكة الويب العالمية. في ذلك الوقت كانت لغات مثل <strong>HTML</strong> تقتصر على هيكلة وبناء العناصر الأساسية، بينما كانت لغة <strong>CSS</strong> مسؤولة عن التصميم والألوان والشكل الجمالي فقط، مما جعل المواقع جامدة وتفتقر إلى روح التفاعل والاستجابة الحية.
+            </p>
+            <p>
+                من هنا ظهرت الحاجة الملحة لتطوير لغة برمجة قوية وقادرة على بث الحياة والحركة في صفحات الويب، وهي لغة <strong>"جافا سكريبت" (JavaScript)</strong>. تهدف هذه اللغة الأساسية إلى تمكين متصفح الإنترنت من معالجة البيانات محلياً، والاستجابة الفورية لكل إجراء يقوم به المستخدم، وتحديث المحتوى بشكل مرن وديناميكي دون الحاجة المتكررة لإعادة تحميل الصفحة بالكامل. هذا التطور الهائل جعل من JavaScript الركيزة الأساسية التي تقوم عليها أحدث التطبيقات والمنصات الإلكترونية اليوم، مما يضمن للمستخدم تجربة تصفح سلسة سريعة وجذابة للغاية، وفتح باباً واسعاً أمام ثورة تطبيقات الويب الحديثة (Web Apps).
+            </p>
+        </section>
+
+        <section class="card" id="concept">
+            <h2>ثانياً: الفكرة العامة لعمل JavaScript وموقعها من تقنيات الويب</h2>
+            <p>
+                تُصنف لغة <strong>JavaScript</strong> كواحدة من لغات البرمجة عالية المستوى التي تُنفذ مباشرة داخل متصفح الإنترنت الخاص بالمستخدم، وهو ما يُعرف برمجياً باسم المعالجة على جانب العميل (<strong>Client-side Execution</strong>). ولكي تتخيل الصورة بشكل كامل وواضح، يمكننا تشبيه عملية بناء صفحة الويب بمنزل قيد الإنشاء:
+            </p>
+
+            <div class="analogy-grid">
+                <div class="analogy-card html-card">
+                    <h3>1. لغة HTML</h3>
+                    <p>تمثل الهيكل الخرساني، الجدران، والغرف الأساسية للمنزل.</p>
+                </div>
+                <div class="analogy-card css-card">
+                    <h3>2. لغة CSS</h3>
+                    <p>تمثل أعمال الديكور، الألوان، والدهانات التي تجعل الشكل الخارجي للمنزل جميلاً ومنسقاً.</p>
+                </div>
+                <div class="analogy-card js-card">
+                    <h3>3. لغة JavaScript</h3>
+                    <p>تمثل "الأنظمة الذكية، الإضاءة التلقائية، الأبواب الكهربائية، والمصاعد" التي تتحرك وتستجيب فوراً لمن يتعامل مع البيت.</p>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>التقنية</th>
+                            <th>الدور الأساسي في الويب</th>
+                            <th>التشبيه العملي</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>HTML</strong></td>
+                            <td>بناء الهيكل الأساسي وعناصر الصفحة</td>
+                            <td>الهيكل الخرساني والجدران</td>
+                        </tr>
+                        <tr>
+                            <td><strong>CSS</strong></td>
+                            <td>تنسيق الألوان والخطوط وتخطيط الصفحة</td>
+                            <td>الديكور والدهانات والتشطيب</td>
+                        </tr>
+                        <tr>
+                            <td><strong>JavaScript</strong></td>
+                            <td>إضافة التفاعل والحركة ومعالجة البيانات</td>
+                            <td>الأنظمة الذكية والإضاءة التلقائية</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>لماذا أصبحت JavaScript شائعة ومهمة جداً؟</h3>
+            <ul class="styled-list">
+                <li>
+                    <strong>لغة مدمجة في جميع المتصفحات:</strong> لا تحتاج لتثبيت أي برامج خارجية لتشغيلها، فكل متصفح حديث (مثل Google Chrome أو Firefox) يحتوي مسبقاً على محرك خاص لترجمة وتنفيذ أكواد JavaScript (مثل محرك V8).
+                </li>
+                <li>
+                    <strong>المرونة العالية:</strong> يمكن دمجها مباشرة داخل ملفات HTML أو كتابتها في ملفات خارجية منفصلة بصيغة (<code>.js</code>) لتنظيم العمل وسهولة الصيانة.
+                </li>
+            </ul>
+        </section>
+
+        <section class="card" id="applications">
+            <h2>ثالثاً: الأفكار الرئيسية والأمثلة المبسطة لتطبيقات JavaScript في الويب</h2>
+
+            <div class="feature-item">
+                <h3>1. الاستجابة لنقرات وأفعال المستخدم (Event Handling)</h3>
+                <p>
+                    تمنح هذه الميزة المواقع القدرة على التفاعل المباشر والفوري مع حركات المستخدم المختلفة، سواء كانت بالنقر بالفأرة، أو تحريك المؤشر، أو الضغط على لوحة المفاتيح.
+                </p>
+                <div class="example-box">
+                    <strong>مثال مبسط:</strong> ظهور القوائم المنسدلة (Dropdown Menus) أو النوافذ المنبثقة (Modals) عند النقر على الأيقونة المخصصة، أو تغيير لون وحجم الأزرار فور مرور مؤشر الفأرة عليها، مما يسهل عملية التنقل ويجعل واجهة المستخدم أكثر حيوية.
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <h3>2. التحقق من صحة المدخلات (Form Validation)</h3>
+                <p>
+                    تلعب JavaScript دوراً حيوياً في حماية البيانات وتوفير الوقت والجهد عبر فحص مدخلات المستخدم محلياً قبل إرسالها إلى الخادم الرئيسي (Server)، مما يمنع إرسال بيانات خاطئة أو ناقصة.
+                </p>
+                <div class="example-box">
+                    <strong>مثال مبسط:</strong> التأكد الفوري من أن حقل البريد الإلكتروني يحتوي على الرمز الأساسي (<code>@</code>)، أو التحقق من أن كلمة المرور المدخلة مطابقة للشروط المطلوبة من حيث الطول والرموز قبل السماح للمستخدم بإنشاء الحساب.
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <h3>3. تحديث المحتوى ديناميكياً بدون إعادة تحميل (Dynamic Content Updates)</h3>
+                <p>
+                    بفضل التقنيات الحديثة المدعومة بـ JavaScript مثل تقنية <strong>AJAX</strong> ومفهوم <strong>DOM Manipulation</strong>، أصبح بالإمكان جلب البيانات وعرضها في جزء معين من الصفحة في الخلفية دون الحاجة لإعادة تحميل الصفحة كاملة.
+                </p>
+                <div class="example-box">
+                    <strong>مثال مبسط:</strong> عندما تقوم بالضغط على زر "الإعجاب" لأي منشور في منصات التواصل الاجتماعي، فإن عداد الإعجابات يرتفع فوراً على الشاشة في أجزاء من الثانية دون أن يضطر المتصفح لإعادة تحميل الصفحة من جديد، مما يوفر استهلاك البيانات ويمنع اهتزاز أو إعادة توجيه الشاشة.
+                </div>
+            </div>
+
+            <div class="evolution-box">
+                <h3>التطور المستمر للغة</h3>
+                <p>
+                    في السنوات الأخيرة، لم تعد JavaScript مقتصرة على متصفح العميل فقط، بل تم تطويعها للعمل على خوادم الإنترنت (Servers) من خلال بيئة عمل شهيرة تُسمى <strong>Node.js</strong>، مما جعلها لغة متكاملة يمكن استخدامها في تطوير الواجهات الأمامية والخلفية معاً (<strong>Full-stack Development</strong>)، وزاد من قوة انتشارها عالمياً بين المطورين.
+                </p>
+            </div>
+        </section>
+
+        <section class="card" id="referencesSection">
+            <h2>رابعاً: المراجع والمصادر</h2>
+            <p>اعتمد في إعداد هذا التقرير المبسط على مجموعة من المراجع والمصادر التقنية الموثوقة لتطوير الويب:</p>
+            <ul class="references-list">
+                <li>
+                    <strong>Mozilla Developer Network (MDN Web Docs):</strong> "JavaScript Guide and Documentation" — متاح على الموقع الرسمي:
+                    <a href="https://developer.mozilla.org" target="_blank" rel="noopener noreferrer">https://developer.mozilla.org</a>
+                </li>
+                <li>
+                    <strong>W3Schools Online Web Tutorials:</strong> "JavaScript Tutorial and Reference" — متاح على الموقع:
+                    <a href="https://www.w3schools.com/js/" target="_blank" rel="noopener noreferrer">https://www.w3schools.com/js/</a>
+                </li>
+                <li>
+                    <strong>موقع Coursera التعليمي:</strong> "Introduction to Web Development and JavaScript Basics" — مقالات ومنهجيات أساسية للمبتدئين في عالم الويب التفاعلي وتطوير الواجهات.
+                </li>
+                <li>
+                    <strong>منصة GeeksforGeeks التقنية:</strong> "JavaScript Basics and DOM Manipulation" — مقالات مرجعية لأساسيات الويب.
+                </li>
+            </ul>
+        </section>
+
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>التكليف النهائي لمقرر تطبيقات الإنترنت — إعداد: <strong>أشرف محمد كمال شرف الدين</strong> (2500770) | إشراف: <strong>د/ مها زغلول</strong></p>
+        </div>
+    </footer>
+
+    <script>
+        const welcomeBtn = document.getElementById('welcomeBtn');
+        const welcomeMessage = document.getElementById('welcomeMessage');
+
+        welcomeBtn.addEventListener('click', function () {
+            if (welcomeMessage.style.display === 'block') {
+                welcomeMessage.style.display = 'none';
+                welcomeBtn.textContent = 'اضغط لعرض رسالة الترحيب 👋';
+            } else {
+                welcomeMessage.innerHTML = `
+                    <strong>أهلاً ومرحباً بك في صفحتي البحثية! 🌟</strong><br>
+                    يسعدني زيارتك لبحثي حول لغة <strong>JavaScript</strong> في مقرر تطبيقات الإنترنت.<br>
+                    <span>إعداد الطالب: أشرف محمد كمال شرف الدين | تحت إشراف: د/ مها زغلول</span>
+                `;
+                welcomeMessage.style.display = 'block';
+                welcomeBtn.textContent = 'إغلاق رسالة الترحيب ✖';
+            }
+        });
+
+        const themeBtn = document.getElementById('themeBtn');
+        themeBtn.addEventListener('click', function () {
+            document.body.classList.toggle('dark-theme');
+            if (document.body.classList.contains('dark-theme')) {
+                themeBtn.textContent = 'تغيير لون الخلفية (الوضع الفاتح) ☀️';
+            } else {
+                themeBtn.textContent = 'تغيير لون الخلفية (الوضع الليلي) 🌙';
+            }
+        });
+
+        const toggleRefsBtn = document.getElementById('toggleRefsBtn');
+        const referencesSection = document.getElementById('referencesSection');
+
+        toggleRefsBtn.addEventListener('click', function () {
+            if (referencesSection.style.display === 'none') {
+                referencesSection.style.display = 'block';
+                toggleRefsBtn.textContent = 'إخفاء قسم المراجع 👁️';
+            } else {
+                referencesSection.style.display = 'none';
+                toggleRefsBtn.textContent = 'إظهار قسم المراجع 👁️';
+            }
+        });
+    </script>
+
+</body>
+</html>
